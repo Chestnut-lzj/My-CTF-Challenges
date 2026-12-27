@@ -1,0 +1,19 @@
+version: '3'
+
+services:
+  rsa-lcg:
+    build: .
+    # 端口映射: 宿主机端口:容器端口
+    # 选手将连接 宿主机的 1337 端口
+    ports:
+      - "1337:1337"
+    environment:
+      # 在这里修改真正的 Flag，不需要重新构建镜像
+      - FLAG=XMCTF{${uuid}}
+    restart: always
+    # 资源限制（防止恶意脚本消耗过多资源，可选）
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 128M
